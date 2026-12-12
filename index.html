@@ -630,13 +630,15 @@
    (highest first-item rate + Printful additional-item rate
    per extra piece: hoodie +$2.50, tee +$2.20 — verified on
    Printful's own shipping page, Dec 12, 2026).
-   CART_CHECKOUT_ENDPOINT is the Cloudflare Worker URL that
-   creates a Stripe Checkout Session (see cart-worker/).
+   CART_CHECKOUT_ENDPOINT is the Make.com webhook URL that
+   creates a Stripe Checkout Session (same pattern as the
+   graycodeenterprise.net site cart, Make scenario 7032049;
+   build spec in make-cart/).
    Until it is filled, single-product carts fall back to
    that product's Stripe Payment Link (paymentLink below,
    one per product — size is picked on the Stripe page).
    ============================================================ */
-const CART_CHECKOUT_ENDPOINT = ""; // <-- paste the deployed Cloudflare Worker URL here
+const CART_CHECKOUT_ENDPOINT = ""; // <-- paste the Make.com cart webhook URL here
 const STORE_CONFIG = {
   currency: "USD",
   products: [
@@ -783,7 +785,7 @@ const STORE_CONFIG = {
       }
       return;
     }
-    /* Interim fallback until the cart Worker is deployed. */
+    /* Interim fallback until the Make cart webhook is live. */
     const distinct = [...new Set(cart.map(i => i.id))];
     if (distinct.length === 1) {
       const link = byId(distinct[0]).paymentLink;
