@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grimey Gurt — Roxbury State of Mind</title>
+<meta name="description" content="Grimey Gurt — Roxbury rapper, founder of R.S.O.M. (Roxbury State of Mind). It's Time (2024), They Was Never Supposed To Hear This (2026), the RSOM collection, and his legacy in the community. His legacy lives on — forever.">
+<meta property="og:title" content="Grimey Gurt — Roxbury State of Mind">
+<meta property="og:description" content="Roxbury rapper, founder of the R.S.O.M. brand. Music, the RSOM collection, and a legacy of showing up for the community.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.grimeygurt.world/">
+<meta property="og:image" content="https://www.grimeygurt.world/assets/hero-man-with-the-pan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0b'/%3E%3Ctext x='50' y='66' font-family='Arial Black,Arial' font-size='52' font-weight='900' fill='%23f5f3ee' text-anchor='middle'%3EG%3C/text%3E%3Crect x='18' y='76' width='64' height='7' fill='%23d90429'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "name": "Grimey Gurt",
+  "url": "https://www.grimeygurt.world/",
+  "description": "Roxbury rapper and founder of the R.S.O.M. — Roxbury State of Mind — brand. It's Time (2024), They Was Never Supposed To Hear This (2026).",
+  "sameAs": [
+    "https://www.instagram.com/iamgrimeygurt/",
+    "https://music.apple.com/us/album/they-was-never-supposed-to-hear-this/6814261950"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0a0a0b; --bg2:#101012; --panel:#151517; --panel2:#1b1b1e;
+    --line:#28282d; --text:#f5f3ee; --muted:#aaa59b; --faint:#7c776d;
+    --red:#d90429; --red-dark:#a50320; --radius:18px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden;max-width:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;width:100%;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+  h2{font-size:clamp(30px,6vw,52px);font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin-bottom:16px}
+  h2 .bar{display:block;width:72px;height:6px;background:var(--red);margin-top:16px}
+  .lead{color:var(--muted);font-size:17px;max-width:680px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:#3a3a40}
+  .btn-ghost:hover{border-color:var(--text)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,10,11,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .wordmark{text-decoration:none;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:17px;white-space:nowrap}
+  .wordmark span{color:var(--red)}
+  .nav-links{display:flex;gap:26px;list-style:none}
+  .nav-links a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-shop{background:var(--red);color:#fff !important;padding:9px 18px;border-radius:999px}
+  @media(max-width:760px){.nav-links li:not(:last-child){display:none}.nav-shop{padding:8px 14px}.wordmark{font-size:15px}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden}
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.05) 34%,rgba(10,10,11,.55) 62%,var(--bg) 100%)}
+  .hero-inner{position:relative;z-index:2;width:100%;padding:130px 20px 56px}
+  .hero-tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:.28em;text-transform:uppercase;padding:8px 14px;margin-bottom:20px}
+  .hero h1{font-size:clamp(46px,11.5vw,148px);font-weight:900;line-height:.92;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 6px 40px rgba(0,0,0,.65);max-width:100%}
+  .hero h1 .redbar{display:block;width:min(420px,72vw);height:10px;background:var(--red);margin:20px 0}
+  .hero-sub{font-size:clamp(19px,4.4vw,30px);font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+  .hero-legacy{font-size:clamp(16px,3.6vw,22px);color:#e9e4d8;margin-top:8px;font-weight:600}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:14px 0}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+  .marquee span{font-weight:900;text-transform:uppercase;letter-spacing:.18em;font-size:14px;padding:0 22px;white-space:nowrap}
+  .marquee .dot{color:var(--red);padding:0}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+  /* ---------- bio ---------- */
+  .bio-grid{display:grid;grid-template-columns:1fr;gap:36px;margin-top:8px}
+  @media(min-width:860px){.bio-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+  .bio-text p{font-size:18px;color:#e6e1d5;margin-bottom:18px}
+  .bio-text p strong{color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;letter-spacing:.04em}
+  .chip b{color:var(--red)}
+  figure.photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  figure.photo img{width:100%;height:100%;object-fit:cover}
+  figcaption{font-size:13px;color:var(--muted);padding:12px 4px 0}
+  figcaption b{color:var(--text)}
+
+  /* ---------- music ---------- */
+  .releases{display:grid;grid-template-columns:1fr;gap:22px;margin-top:36px}
+  @media(min-width:700px){.releases{grid-template-columns:repeat(3,1fr)}}
+  .release{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+  .release:hover{border-color:#45454d;transform:translateY(-3px)}
+  .release img{width:100%;aspect-ratio:1;object-fit:cover}
+  .release-body{padding:18px}
+  .release-body h3{font-size:19px;font-weight:900;line-height:1.2;margin-bottom:6px}
+  .release-body p{color:var(--muted);font-size:14px}
+  .release-body .listen{color:var(--red);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:12px;display:inline-block}
+  .catalog-note{color:var(--muted);margin-top:22px;font-size:15px}
+  .videos{margin-top:44px}
+  .video-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+  @media(min-width:700px){.video-list{grid-template-columns:1fr 1fr}}
+  .video-item{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none}
+  .video-item:hover{border-color:#45454d}
+  .play{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;padding-left:3px}
+  .video-item h3{font-size:16px;font-weight:800;line-height:1.25}
+  .video-item p{color:var(--muted);font-size:13px}
+
+  /* ---------- history ---------- */
+  .timeline{margin-top:40px;border-left:2px solid var(--line);padding-left:28px;display:grid;gap:34px}
+  .t-item{position:relative}
+  .t-item::before{content:"";position:absolute;left:-37px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+  .t-year{font-weight:900;color:var(--red);letter-spacing:.14em;font-size:14px;text-transform:uppercase}
+  .t-item h3{font-size:21px;font-weight:900;margin:4px 0 6px}
+  .t-item p{color:var(--muted);max-width:720px}
+  .t-item p a{color:var(--text);font-weight:700}
+
+  /* ---------- store ---------- */
+  #store{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .brand-grid{display:grid;grid-template-columns:1fr;gap:32px;margin:8px 0 48px}
+  @media(min-width:860px){.brand-grid{grid-template-columns:.9fr 1.1fr;align-items:center}}
+  .brand-grid .photo img{border-radius:var(--radius)}
+  .brand-copy p{color:#e6e1d5;font-size:17px;margin-bottom:16px}
+  .brand-copy ul{list-style:none;display:grid;gap:10px;margin-top:6px}
+  .brand-copy li{color:var(--muted);font-size:15px}
+  .brand-copy li::before{content:"✓ ";color:var(--red);font-weight:900}
+  .products{display:grid;grid-template-columns:1fr;gap:24px}
+  @media(min-width:700px){.products{grid-template-columns:repeat(3,1fr)}}
+  .product{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .product-media{position:relative;background:#e9e7e2}
+  .product-media img{width:100%;aspect-ratio:3/3.4;object-fit:cover;object-position:center top}
+  .badge{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+  .product-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .product-body h3{font-size:19px;font-weight:900;line-height:1.2}
+  .product-body .desc{color:var(--muted);font-size:14px}
+  .price-row{display:flex;align-items:baseline;gap:10px}
+  .price{font-size:22px;font-weight:900}
+  .price-tba{color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .opt-label{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .sizes{display:flex;flex-wrap:wrap;gap:8px}
+  .size-btn{min-width:48px;padding:10px 0;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:14px;cursor:pointer;font-family:var(--font)}
+  .size-btn[aria-pressed="true"]{background:var(--text);color:#0a0a0b;border-color:var(--text)}
+  .qty-row{display:flex;align-items:center;gap:14px}
+  .qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+  .qty button{width:40px;height:42px;background:transparent;border:0;color:var(--text);font-size:18px;font-weight:900;cursor:pointer}
+  .qty output{min-width:34px;text-align:center;font-weight:800}
+  .checkout-btn{margin-top:auto;width:100%;justify-content:center}
+  .store-msg{font-size:13.5px;color:var(--muted);min-height:20px;text-align:center}
+  .details-strip{display:grid;grid-template-columns:1fr;gap:20px;margin-top:36px}
+  @media(min-width:700px){.details-strip{grid-template-columns:1.5fr 1fr}}
+  .detail-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .detail-card img{width:100%;height:240px;object-fit:cover}
+  .detail-card div{padding:16px 18px}
+  .detail-card h3{font-size:16px;font-weight:900;margin-bottom:4px}
+  .detail-card p{color:var(--muted);font-size:14px}
+  .ship-line{color:var(--muted);font-size:13px;margin-top:-6px}
+  .shipping-block{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .shipping-block h3{font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
+  .shipping-grid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:760px){.shipping-grid{grid-template-columns:repeat(3,1fr)}}
+  .shipping-grid h4{font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+  .shipping-grid p{color:var(--muted);font-size:14.5px}
+  .shipping-grid p b{color:var(--text)}
+
+  /* ---------- legacy ---------- */
+  .legacy-grid{display:grid;grid-template-columns:1fr;gap:36px}
+  @media(min-width:860px){.legacy-grid{grid-template-columns:1fr 1fr;align-items:start}}
+  .legacy-list{list-style:none;display:grid;gap:14px;margin:26px 0}
+  .legacy-list li{display:flex;gap:14px;align-items:flex-start;font-size:17px;font-weight:600}
+  .legacy-list .tick{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;margin-top:1px}
+  .legacy-list small{display:block;color:var(--muted);font-weight:400;font-size:14px}
+  .legacy-close{font-size:clamp(22px,4.6vw,32px);font-weight:900;text-transform:uppercase;line-height:1.15;margin-top:30px}
+  .legacy-close .redbar{display:block;width:64px;height:6px;background:var(--red);margin-bottom:16px}
+  .photo-stack{display:grid;gap:18px}
+  .photo-stack .photo img{aspect-ratio:4/3}
+
+  /* ---------- wall ---------- */
+  #wall{background:var(--bg2);border-top:1px solid var(--line)}
+  .wall-form{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:32px;max-width:720px}
+  .wall-form label{display:block;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+  .wall-form label span{color:var(--faint);font-weight:600;text-transform:none;letter-spacing:0}
+  .wall-form input[type=text],.wall-form input[type=email],.wall-form textarea{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:inherit;margin-bottom:18px}
+  .wall-form input:focus,.wall-form textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+  .wall-form input[type=file]{margin-bottom:20px;font:inherit;color:var(--muted);max-width:100%}
+  .wall-note{color:var(--muted);font-size:14px;margin-top:14px}
+  .wall-posts{display:grid;grid-template-columns:1fr;gap:18px;margin-top:28px}
+  @media(min-width:700px){.wall-posts{grid-template-columns:repeat(3,1fr)}}
+  .wall-post{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .wall-post img,.wall-post video{width:100%;border-radius:12px;margin-bottom:12px}
+  .wall-post p{white-space:pre-wrap;margin-bottom:12px}
+  .wall-post .meta{color:var(--muted);font-size:13px;margin:0}
+  .wall-empty{color:var(--muted)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:56px 0 40px;background:#070708}
+  .footer-grid{display:grid;gap:32px}
+  @media(min-width:760px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+  footer h4{font-size:13px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+  footer p,footer li{color:var(--muted);font-size:14.5px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--text)}
+  .footer-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--faint);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top">Grimey <span>Gurt</span></a>
+    <ul class="nav-links">
+      <li><a href="#music">Music</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#legacy">Legacy</a></li>
+      <li><a href="#wall">Community Wall</a></li>
+      <li><a class="nav-shop" href="#store">Shop RSOM</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="assets/hero-man-with-the-pan.jpg" alt="Grimey Gurt — holding his Man With The Pan stickers at the mic"></div>
+  <div class="wrap hero-inner">
+    <span class="hero-tag">Roxbury &bull; Boston &bull; Massachusetts</span>
+    <h1>Grimey Gurt<span class="redbar"></span></h1>
+    <p class="hero-sub">Roxbury State of Mind</p>
+    <p class="hero-legacy">His legacy lives on &mdash; forever.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-red" href="#music">Listen to the music</a>
+      <a class="btn btn-ghost" href="#store">Shop the RSOM collection</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ============ BIO ============ -->
+<section id="about">
+  <div class="wrap">
+    <p class="kicker">The Man</p>
+    <h2>Roxbury&rsquo;s Own<span class="bar"></span></h2>
+    <div class="bio-grid">
+      <div class="bio-text">
+        <p><strong>Curtis Jamal White, known as Grimey Gurt,</strong> was a Roxbury rapper and the founder of the Roxbury State of Mind (R.S.O.M.) brand. His music was raw and honest &mdash; street storytelling from the neighbourhood that raised him. He was also a traveling celebrity chef, known as ManWithThePan, a father of six, and somebody who showed up for Roxbury, showed up for Boston, and put on for the whole state of Massachusetts.</p>
+        <p>On the mic he carried Roxbury with him everywhere &mdash; Codman Park, the corners he grew up on, the people who raised him. Off the mic he fed the same streets: cooking as ManWithThePan, handing out turkeys and backpacks, and building R.S.O.M. into a brand the whole city could wear.</p>
+        <div class="chips">
+          <span class="chip"><b>Roxbury</b> &bull; Boston, MA</span>
+          <span class="chip">Founder, <b>R.S.O.M.</b></span>
+          <span class="chip">Traveling chef &mdash; <b>ManWithThePan</b></span>
+          <span class="chip">Father of <b>six</b></span>
+        </div>
+      </div>
+      <figure class="photo">
+        <img src="assets/photo-rsom-617.jpg" alt="Grimey Gurt wearing a Roxbury State of Mind shirt and a 617 hat">
+        <figcaption><b>Roxbury State of Mind</b> &mdash; 617 on his head, Roxbury on his chest.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MUSIC ============ -->
+<section id="music" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker">The Music</p>
+    <h2>Notable Releases<span class="bar"></span></h2>
+    <p class="lead">Latest first &mdash; the albums and singles that carry the Roxbury State of Mind.</p>
+
+    <div class="releases">
+      <a class="release" href="https://music.apple.com/us/album/they-was-never-supposed-to-hear-this/6814261950" target="_blank" rel="noopener">
+        <img src="assets/cover-they-was-never-supposed.jpg" alt="Cover art for They Was Never Supposed To Hear This by AK Ctcg &amp; Grimey Gurt">
+        <div class="release-body">
+          <h3>They Was Never Supposed To Hear This</h3>
+          <p>12 songs &bull; Oct 1, 2026 &bull; with AK Ctcg</p>
+          <span class="listen">Listen on Apple Music &nearr;</span>
+        </div>
+      </a>
+      <a class="release" href="https://distrokid.com/hyperfollow/grimeygurt1/its-time-2" target="_blank" rel="noopener">
+        <img src="assets/cover-its-time.jpg" alt="Cover art for It&rsquo;s Time by Grimey Gurt">
+        <div class="release-body">
+          <h3>It&rsquo;s Time</h3>
+          <p>13 songs &bull; Feb 7, 2024 &bull; GRIMEY RECORDS</p>
+          <span class="listen">Listen everywhere &nearr;</span>
+        </div>
+      </a>
+      <a class="release" href="https://tidal.com/track/454051200" target="_blank" rel="noopener">
+        <img src="assets/cover-waiting-my-time.jpg" alt="Cover art for Waiting My Time by Grimey Gurt feat. GBGFlee">
+        <div class="release-body">
+          <h3>Waiting My Time <span style="color:var(--muted);font-size:15px">(feat. GBGFlee)</span></h3>
+          <p>Single &bull; Aug 2025 &bull; GRIMEY RECORDS</p>
+          <span class="listen">Listen on TIDAL &nearr;</span>
+        </div>
+      </a>
+    </div>
+    <p class="catalog-note">Also from the catalog: <b>How 2 Rob</b> &bull; <b>Now</b> &bull; <b>Use to Wanna Ball</b> &bull; <b>Glock 9</b> &mdash; earlier records.</p>
+
+    <div class="videos">
+      <p class="kicker">On Screen</p>
+      <h2 style="font-size:clamp(24px,4.6vw,38px)">Videos &amp; Interviews</h2>
+      <div class="video-list">
+        <a class="video-item" href="https://tv.graycodeenterprise.net" target="_blank" rel="noopener">
+          <span class="play">&#9654;</span>
+          <span><h3>Codman Park &bull; Forgot About Gurt &bull; Vision &bull; Mozzy (GMix)</h3>
+          <p>The music videos, on Gray Code TV</p></span>
+        </a>
+        <a class="video-item" href="https://www.youtube.com/watch?v=G3XiVdZwhQQ" target="_blank" rel="noopener">
+          <span class="play">&#9654;</span>
+          <span><h3>&ldquo;Roxbury State of Mind&rdquo; feat. Spaz DT Hood</h3>
+          <p>Music video from the #RSOM mixtape</p></span>
+        </a>
+        <a class="video-item" href="https://www.youtube.com/watch?v=YJxFHlR1p-w" target="_blank" rel="noopener">
+          <span class="play">&#9654;</span>
+          <span><h3>Real Talk wit TML &mdash; Interview with Grimey Gurt</h3>
+          <p>On the brand and the ManWithThePan catering business</p></span>
+        </a>
+        <a class="video-item" href="https://www.instagram.com/reel/DgVOXKRhmJ7/" target="_blank" rel="noopener">
+          <span class="play">&#9654;</span>
+          <span><h3>Freestyle &mdash; Nov 29, 2026</h3>
+          <p>On Instagram, in the yellow R.S.O.M. tee</p></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section id="history">
+  <div class="wrap">
+    <p class="kicker">The Story</p>
+    <h2>History<span class="bar"></span></h2>
+    <p class="lead">From a Roxbury mixtape to a brand the whole state wears &mdash; how Grimey Gurt built the Roxbury State of Mind.</p>
+
+    <div class="timeline">
+      <div class="t-item">
+        <p class="t-year">Roxbury Roots</p>
+        <h3>Academy Homes, Roxbury</h3>
+        <p>Curtis Jamal White &mdash; known to family as Curt, and to the city as Grimey Gurt &mdash; hails from Academy Homes in Roxbury. Roxbury, Dorchester, Mattapan: core Black Boston raised him, and he carried it in every record, every plate, and every piece of clothing with his name on it. He was in the studio at 14, recording over an Alchemist beat &mdash; and he defined Roxbury State of Mind as the good and the bad of life, together.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">c. 2012</p>
+        <h3>The R.S.O.M. Mixtape</h3>
+        <p>Grimey Gurt put out his first mixtape, <b>R.S.O.M. &mdash; Roxbury State of Mind</b>, and found his listeners the independent way, on DatPiff and SoundCloud. The name stuck: it became his banner, his brand, and the way he signed everything he built. The IBFMG-era visuals followed &mdash; &ldquo;Roxbury State of Mind&rdquo; with Spaz DT Hood, &ldquo;Mind Blown&rdquo; with Frito Lay &mdash; and an 18-track <b>Roxbury State of Mind 1.5</b>.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">2019</p>
+        <h3>Boston Stages</h3>
+        <p>He featured on Oompa&rsquo;s &ldquo;Dope&rdquo; from the album <i>Cleo</i> (2019) and guested at Harvard&rsquo;s A.R.T. OBERON stage that November &mdash; Roxbury storytelling in rooms that don&rsquo;t always hear it.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">Oct 2018</p>
+        <h3>The Single Run</h3>
+        <p>Four singles in five days: <b>Walk</b> (feat. Sincere Boston), <b>Grimey Iverson</b>, <b>On the Run</b>, and <b>How 2 Rob</b> &mdash; then <b>Use to Wanna Ball</b> in April 2019. The catalog that carried the name onto every streaming platform.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">2021&ndash;2022</p>
+        <h3>Boston Features, National Eyes</h3>
+        <p><i>The Source</i> covered Junior Mass tapping Gurt for &ldquo;She Ain&rsquo;t Missing&rdquo; in 2021. In 2022 came &ldquo;Palm Angels&rdquo; with King Brickz and Claybourne Vel &mdash; one of his most-streamed records.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">The Brand Years</p>
+        <h3>Roxbury State of Mind, The Clothing Line</h3>
+        <p>The mixtape name grew into a clothing line &mdash; hoodies and sweatsuits, including kids&rsquo; sweatsuits, with the black &ldquo;ROXBURY STATE OF MIND&rdquo; hoodie and the yellow R.S.O.M. tee he wore everywhere. He sold it himself, off the merch table, the same way he did everything: in person, in the neighbourhood.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">ManWithThePan</p>
+        <h3>The Traveling Chef</h3>
+        <p>Off the mic, Gurt cooked. As <b>ManWithThePan</b> he ran his own catering business &mdash; jerk chicken people still talk about, grill and pot set up wherever the people were. His words on it: &ldquo;If I inspired you to sell food, my job is done.&rdquo; The pan became as much a part of his name as the mic, right down to the stickers he handed out.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">2023</p>
+        <h3>MFA &amp; Roadrunner</h3>
+        <p>A solo run through 2023 &mdash; <b>Grimey the Greatest</b>, <b>Wallabees</b>, <b>Worthless</b>, and the <b>It&rsquo;s Time</b> single. Then October put him on two of Boston&rsquo;s biggest stages in one month: Late Nites at the Museum of Fine Arts, and the Roadrunner stage for Woptober, brought out by King Brickz on Gucci Mane&rsquo;s bill. Roxbury, front and center.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">Feb 2024</p>
+        <h3>It&rsquo;s Time</h3>
+        <p>His album <b>It&rsquo;s Time</b> landed Feb 7, 2024 on GRIMEY RECORDS &mdash; 13 songs of raw, honest street storytelling, with Boston features Kayla Fendi, Last Days, King Brickz, Y Gizzle, and CakeSwagg. Talking about the album on Gray Code TV, he said: &ldquo;I really feel like I needed the best my city had to offer.&rdquo;</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">Jan 2025</p>
+        <h3>Five Free Sweatsuits</h3>
+        <p>On January 9, 2025 he gave away five free R.S.O.M. sweatsuits across the city, handing them out himself on the corner &mdash; &ldquo;I love to see the people smile,&rdquo; he captioned it. The comments called him a hood hero. It was the same way he gave out turkeys and backpacks and showed up for Roxbury all year round.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">Aug 2025</p>
+        <h3>Waiting My Time</h3>
+        <p>A double drop on GRIMEY RECORDS: <b>Waiting My Time</b> (feat. GBGFlee) and <b>396</b>, both on August 13, 2025 &mdash; patience, pressure, and a man who knew his moment was coming.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">Nov 2025</p>
+        <h3>Grove Hall: Turkeys &amp; Hot Plates</h3>
+        <p>Thanksgiving week 2025, he was at Grove Hall giving out turkeys and hot plates, then Warren Street &mdash; in his words, &ldquo;healing the hood.&rdquo; That was the pattern, year after year: influence comes with responsibility.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-year">Oct 2026</p>
+        <h3>They Was Never Supposed To Hear This</h3>
+        <p>His joint project with AK Ctcg &mdash; 12 songs, released Oct 1, 2026 on WealthTheLabel / GrimeyRecords. The title says it all: music that was never meant for everybody, made for the ones who know.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORE / RSOM BRAND ============ -->
+<section id="store">
+  <div class="wrap">
+    <p class="kicker">The Brand</p>
+    <h2>Roxbury State of Mind<span class="bar"></span></h2>
+
+    <div class="brand-grid">
+      <figure class="photo">
+        <img src="assets/rsom-logo.jpg" alt="Roxbury State of Mind — the R.S.O.M. logo">
+        <figcaption><b>Roxbury State of Mind</b> &mdash; the R.S.O.M. logo</figcaption>
+      </figure>
+      <div class="brand-copy">
+        <p><strong>Grimey Gurt named Roxbury State of Mind</strong> after his first mixtape, put out around 2012 and found by listeners on DatPiff and SoundCloud. The brand grew into hoodies and sweatsuits &mdash; including kids&rsquo; sweatsuits &mdash; with the black &ldquo;ROXBURY STATE OF MIND&rdquo; hoodie and the yellow R.S.O.M. tee he wore everywhere.</p>
+        <p>In January 2025 he gave away five free sweatsuits across the city, handing them out himself on the corner &mdash; the same way he gave out turkeys and showed up for Roxbury, Boston, and the whole state all year round.</p>
+        <ul>
+          <li>Named after his first mixtape (c. 2012)</li>
+          <li>Hoodies &amp; sweatsuits, including kids&rsquo; sizes</li>
+          <li>The black &ldquo;ROXBURY STATE OF MIND&rdquo; hoodie</li>
+          <li>Free sweatsuit giveaways for the community</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="kicker">The Collection</p>
+    <h2 style="font-size:clamp(26px,5vw,42px)">Shop R.S.O.M.</h2>
+    <p class="lead" style="margin-bottom:34px">The three signature pieces &mdash; chest logo big and bold, <b style="color:var(--text)">#ImGrimeyForever</b> in red on the right sleeve, R.S.O.M. label inside the neck.</p>
+
+    <div class="products" id="products"><!-- product cards rendered from STORE_CONFIG --></div>
+
+    <div class="details-strip">
+      <div class="detail-card">
+        <img src="assets/detail-sleeve-hashtag.jpg" alt="Red #ImGrimeyForever hashtag printed small across the right wrist">
+        <div>
+          <h3>#ImGrimeyForever</h3>
+          <p>Printed small in red across the right wrist on every piece &mdash; right sleeve only.</p>
+        </div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/detail-inside-label.jpg" alt="Roxbury State of Mind label printed inside the neck, with size and care details">
+        <div>
+          <h3>The Inside Label</h3>
+          <p>The R.S.O.M. logo inside the neck, with size, material, and care &mdash; a regular label, done right.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shipping-block">
+      <h3>Shipping &amp; Returns</h3>
+      <div class="shipping-grid">
+        <div>
+          <h4>Made To Order</h4>
+          <p>Every piece is made when you order it. Production takes <b>2&ndash;5 business days</b>, then US standard shipping takes <b>3&ndash;4 business days</b> &mdash; about <b>5&ndash;9 business days total</b>, roughly a week to a week and a half to your door.</p>
+        </div>
+        <div>
+          <h4>Shipping Paid At Checkout</h4>
+          <p>Shipping is <b>paid by the customer</b> and added at checkout &mdash; it is not included in the product price. US standard shipping is about <b>$8.79 for the hoodie</b> and <b>$4.95 for a tee</b> (first item; additional items ship for less).</p>
+        </div>
+        <div>
+          <h4>Returns</h4>
+          <p>If your piece arrives <b>damaged or misprinted</b>, you get a <b>free reprint or a refund within 30 days</b>. No returns for wrong size or changed mind &mdash; check the size before you order.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEGACY & COMMUNITY ============ -->
+<section id="legacy">
+  <div class="wrap">
+    <p class="kicker">Legacy &amp; Community</p>
+    <h2>More Than Music<span class="bar"></span></h2>
+    <div class="legacy-grid">
+      <div>
+        <p class="lead">He understood that influence came with responsibility, and he showed up for Roxbury, for Boston, and for the whole state.</p>
+        <ul class="legacy-list">
+          <li><span class="tick">&#10003;</span><span>Turkey giveaways in Roxbury<small>Hot plates and turkeys for the neighbourhood, in person</small></span></li>
+          <li><span class="tick">&#10003;</span><span>Backpack drives<small>Getting Roxbury kids ready for school</small></span></li>
+          <li><span class="tick">&#10003;</span><span>Feeding the homeless<small>ManWithThePan, feeding people wherever he went</small></span></li>
+          <li><span class="tick">&#10003;</span><span>Free R.S.O.M. sweatsuits<small>Five given away across the city in January 2025</small></span></li>
+          <li><span class="tick">&#10003;</span><span>Father of six<small>Family first, always</small></span></li>
+        </ul>
+        <p class="legacy-close"><span class="redbar"></span>His legacy lives on &mdash; forever.</p>
+      </div>
+      <div class="photo-stack">
+        <figure class="photo">
+          <img src="assets/photo-rsom-table.jpg" alt="Grimey Gurt — behind the Roxbury State of Mind merch table">
+          <figcaption><b>Roxbury State of Mind</b> &mdash; the merch table</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="assets/photo-rsom-skyline.jpg" alt="Grimey Gurt in Roxbury State of Mind gear with the Boston skyline">
+          <figcaption><b>Boston</b> &mdash; his city, his state of mind</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY WALL ============ -->
+<section id="wall">
+  <div class="wrap">
+    <p class="kicker">Community Wall</p>
+    <h2>Leave a Memory<span class="bar"></span></h2>
+    <p class="lead">Sign up with your email to leave a memory for Gurt &mdash; a story, a photo, or a video. Your email stays private and is never shown on the wall.</p>
+
+    <form class="wall-form" id="wallForm" novalidate>
+      <label for="wallName">Your name <span>(shown on the wall)</span></label>
+      <input id="wallName" type="text" maxlength="60" placeholder="Your name" autocomplete="name">
+      <label for="wallEmail">Your email <span>(required to post &mdash; never shown)</span></label>
+      <input id="wallEmail" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email" required>
+      <label for="wallText">Your memory</label>
+      <textarea id="wallText" rows="3" maxlength="500" placeholder="Share a memory, a favorite song, or what Gurt meant to you&hellip;"></textarea>
+      <label for="wallFile">Photo or video <span>(optional, up to 5MB)</span></label>
+      <input id="wallFile" type="file" accept="image/*,video/*">
+      <button class="btn btn-red" type="submit">Post to the wall</button>
+      <p class="wall-note" id="wallMsg" role="status"></p>
+    </form>
+    <div class="wall-posts" id="wallPosts"></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Grimey Gurt</h4>
+        <p>Roxbury State of Mind. His legacy lives on &mdash; forever.</p>
+        <p style="margin-top:12px">Roxbury &bull; Boston &bull; Massachusetts</p>
+      </div>
+      <div>
+        <h4>Listen &amp; Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/iamgrimeygurt/" target="_blank" rel="noopener">Instagram @iamgrimeygurt &nearr;</a></li>
+          <li><a href="https://music.apple.com/us/album/they-was-never-supposed-to-hear-this/6814261950" target="_blank" rel="noopener">Apple Music &mdash; They Was Never Supposed To Hear This &nearr;</a></li>
+          <li><a href="https://distrokid.com/hyperfollow/grimeygurt1/its-time-2" target="_blank" rel="noopener">It&rsquo;s Time &mdash; listen everywhere &nearr;</a></li>
+          <li><a href="https://tv.graycodeenterprise.net" target="_blank" rel="noopener">Gray Code TV &nearr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Gray Code Entertainment</h4>
+        <ul>
+          <li><a href="https://graycodeenterprise.net" target="_blank" rel="noopener">graycodeenterprise.net &nearr;</a></li>
+          <li><a href="https://graycodeenterprise.net/artists/grimey-gurt" target="_blank" rel="noopener">Grimey Gurt artist page &nearr;</a></li>
+          <li>Enquiries: <a href="mailto:bookgce@gmail.com">bookgce@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Grimey Gurt &bull; Roxbury State of Mind</span>
+      <span>Presented by Gray Code Entertainment</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   STORE CONFIG — fill in checkout URLs to go live.
+   Prices approved by Kris, Dec 12, 2026: hoodie $50, tees $30.
+   Shipping is paid by the customer and added at checkout
+   (Kris, Dec 12) — set each product's shipping rate below as a
+   Stripe shipping rate on its payment link so it appears as a
+   separate line item the customer pays. US standard, first
+   item: hoodie $8.79, tee $4.95 (additional items less).
+   To connect checkout: create a Stripe Payment Link per
+   product/size (with the shipping rate attached) and paste
+   each URL into the matching slot below.
+   The moment a URL is present, that size's Checkout button
+   sends buyers straight to Stripe. Empty = "opening soon".
+   ============================================================ */
+const STORE_CONFIG = {
+  currency: "USD",
+  products: [
+    {
+      id: "rsom-hoodie-black",
+      name: "Roxbury State of Mind Hoodie — Black",
+      desc: "Heavyweight fleece hoodie, white chest logo, black drawstrings. Red #ImGrimeyForever on the right wrist, R.S.O.M. label inside the neck.",
+      image: "assets/store-hoodie.jpg",
+      alt: "Black Roxbury State of Mind hoodie with white chest logo and black drawstrings",
+      badge: "Signature",
+      price: 50,
+      shipping: 8.79, // customer-paid, added at checkout (US standard, first item)
+      sizes: ["S", "M", "L", "XL", "2XL"],
+      checkout: { "S": "", "M": "", "L": "", "XL": "", "2XL": "" } // <-- Stripe payment links go here
+    },
+    {
+      id: "rsom-tee-black",
+      name: "Roxbury State of Mind Tee — Black",
+      desc: "Heavyweight black tee, white chest logo. Red #ImGrimeyForever on the right sleeve, R.S.O.M. label inside the neck.",
+      image: "assets/store-black-tee.jpg",
+      alt: "Black Roxbury State of Mind t-shirt with white chest logo",
+      badge: "",
+      price: 30,
+      shipping: 4.95, // customer-paid, added at checkout (US standard, first item)
+      sizes: ["S", "M", "L", "XL", "2XL"],
+      checkout: { "S": "", "M": "", "L": "", "XL": "", "2XL": "" } // <-- Stripe payment links go here
+    },
+    {
+      id: "rsom-tee-white",
+      name: "Roxbury State of Mind Tee — White",
+      desc: "Heavyweight white tee, black chest logo. Red #ImGrimeyForever on the right sleeve, R.S.O.M. label inside the neck.",
+      image: "assets/store-white-tee.jpg",
+      alt: "White Roxbury State of Mind t-shirt with black chest logo",
+      badge: "",
+      price: 30,
+      shipping: 4.95, // customer-paid, added at checkout (US standard, first item)
+      sizes: ["S", "M", "L", "XL", "2XL"],
+      checkout: { "S": "", "M": "", "L": "", "XL": "", "2XL": "" } // <-- Stripe payment links go here
+    }
+  ]
+};
+
+(function renderStore() {
+  const money = n => "$" + n.toFixed(2).replace(/\.00$/, "");
+  const box = document.getElementById("products");
+  box.innerHTML = STORE_CONFIG.products.map(p => `
+    <article class="product" data-product="${p.id}">
+      <div class="product-media">
+        <img src="${p.image}" alt="${p.alt}">
+        ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+      </div>
+      <div class="product-body">
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="price-row"><span class="price">${money(p.price)}</span></div>
+        <p class="ship-line">+ $${p.shipping.toFixed(2)} shipping, added at checkout</p>
+        <div>
+          <p class="opt-label" id="size-label-${p.id}">Size</p>
+          <div class="sizes" role="group" aria-labelledby="size-label-${p.id}">
+            ${p.sizes.map((s, i) => `<button type="button" class="size-btn" data-size="${s}" aria-pressed="${s === "L" ? "true" : "false"}">${s}</button>`).join("")}
+          </div>
+        </div>
+        <div class="qty-row">
+          <span class="opt-label">Qty</span>
+          <span class="qty">
+            <button type="button" data-qty="-1" aria-label="Decrease quantity">&minus;</button>
+            <output data-qty-out>1</output>
+            <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
+          </span>
+        </div>
+        <button type="button" class="btn btn-red checkout-btn" data-checkout-url="">Checkout &mdash; ${money(p.price)}</button>
+        <p class="store-msg" role="status"></p>
+      </div>
+    </article>`).join("");
+
+  box.querySelectorAll(".product").forEach(card => {
+    const product = STORE_CONFIG.products.find(p => p.id === card.dataset.product);
+    const msg = card.querySelector(".store-msg");
+    const checkoutBtn = card.querySelector(".checkout-btn");
+    const qtyOut = card.querySelector("[data-qty-out]");
+    let size = "L", qty = 1;
+
+    function sync() {
+      card.querySelectorAll(".size-btn").forEach(b =>
+        b.setAttribute("aria-pressed", String(b.dataset.size === size)));
+      qtyOut.textContent = qty;
+      checkoutBtn.textContent = `Checkout — ${money(product.price * qty)}`;
+      checkoutBtn.dataset.checkoutUrl = product.checkout[size] || "";
+    }
+    card.querySelectorAll(".size-btn").forEach(b =>
+      b.addEventListener("click", () => { size = b.dataset.size; msg.textContent = ""; sync(); }));
+    card.querySelectorAll("[data-qty]").forEach(b =>
+      b.addEventListener("click", () => {
+        qty = Math.min(10, Math.max(1, qty + Number(b.dataset.qty)));
+        msg.textContent = ""; sync();
+      }));
+    checkoutBtn.addEventListener("click", () => {
+      const url = product.checkout[size];
+      if (url) {
+        window.location.href = url;
+      } else {
+        msg.textContent = "Checkout is opening soon — the drop is being finalized. Follow @iamgrimeygurt so you don't miss it.";
+      }
+    });
+    sync();
+  });
+})();
+
+/* ---------- marquee ---------- */
+(function () {
+  const items = ["Roxbury State of Mind", "#ImGrimeyForever", "Grimey Gurt", "617", "His legacy lives on — forever"];
+  const seq = items.map(t => `<span>${t}</span><span class="dot">●</span>`).join("");
+  document.getElementById("marqueeTrack").innerHTML = seq + seq;
+})();
+
+/* ---------- community wall (front-end only; needs a backend to share posts) ---------- */
+(function () {
+  const KEY = "grimeygurt-wall";
+  const form = document.getElementById("wallForm");
+  const msg = document.getElementById("wallMsg");
+  const box = document.getElementById("wallPosts");
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
+
+  function render() {
+    const posts = load();
+    if (!posts.length) {
+      box.innerHTML = '<p class="wall-empty">No memories shared yet — be the first.</p>';
+      return;
+    }
+    box.innerHTML = posts.map(p => {
+      let media = "";
+      if (p.media) {
+        media = p.mediaType === "video"
+          ? `<video src="${p.media}" controls playsinline></video>`
+          : `<img src="${p.media}" alt="Photo shared on the community wall">`;
+      }
+      // NOTE: email is stored for sign-up only and is never rendered.
+      return `<article class="wall-post">${media}<p>${esc(p.text)}</p><p class="meta"><b>${esc(p.name)}</b> • ${esc(p.date)}</p></article>`;
+    }).join("");
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("wallName").value.trim() || "Anonymous";
+    const email = document.getElementById("wallEmail").value.trim();
+    const text = document.getElementById("wallText").value.trim();
+    const file = document.getElementById("wallFile").files[0];
+    if (!email || email.indexOf("@") < 1 || email.indexOf(".", email.indexOf("@")) < 0) {
+      msg.textContent = "Put your email in to post — you have to sign up with your email first. It stays private.";
+      return;
+    }
+    if (!text && !file) { msg.textContent = "Write something or add a photo or video first."; return; }
+    if (file && file.size > 5 * 1024 * 1024) { msg.textContent = "That file is over 5MB — please pick a smaller one."; return; }
+    const finish = (media, mediaType) => {
+      const posts = load();
+      posts.unshift({ name, email, text, media: media || "", mediaType: mediaType || "", date: new Date().toLocaleDateString() });
+      try { localStorage.setItem(KEY, JSON.stringify(posts)); }
+      catch (err) { msg.textContent = "That file is too big to save — try a smaller photo or video."; return; }
+      form.reset();
+      msg.textContent = "Posted. Thank you for sharing.";
+      render();
+    };
+    if (file) {
+      const r = new FileReader();
+      r.onload = () => finish(r.result, file.type.indexOf("video") === 0 ? "video" : "image");
+      r.readAsDataURL(file);
+    } else { finish("", ""); }
+  });
+
+  render();
+})();
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
