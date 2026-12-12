@@ -173,6 +173,37 @@
   .shipping-grid p{color:var(--muted);font-size:14.5px}
   .shipping-grid p b{color:var(--text)}
 
+
+  /* ---------- cart ---------- */
+  .cart-nav-btn{background:transparent;border:1.5px solid #3a3a40;color:var(--text);border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;font-family:var(--font);white-space:nowrap}
+  .cart-nav-btn:hover{border-color:var(--text)}
+  .cart-nav-btn .count{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
+  .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .cart-overlay.open{opacity:1;pointer-events:auto}
+  .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:95;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-18px 0 50px rgba(0,0,0,.5)}
+  .cart-drawer.open{transform:translateX(0)}
+  .cart-head{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
+  .cart-head h3{font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+  .cart-close{background:transparent;border:1.5px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+  .cart-items{flex:1;overflow-y:auto;padding:8px 20px}
+  .cart-empty{color:var(--muted);padding:28px 0;text-align:center}
+  .cart-line{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .cart-line img{width:64px;height:72px;object-fit:cover;border-radius:10px}
+  .cart-line h4{font-size:15px;font-weight:800;line-height:1.25}
+  .cart-line .meta{color:var(--muted);font-size:13px;margin:3px 0 10px}
+  .cart-line-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .cart-line .qty button{width:34px;height:36px}
+  .cart-remove{background:none;border:0;color:var(--red);font-weight:800;font-size:13px;cursor:pointer;font-family:var(--font);padding:6px 0}
+  .cart-line-total{margin-left:auto;font-weight:900}
+  .cart-foot{border-top:1px solid var(--line);padding:20px;background:var(--bg2)}
+  .cart-row{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-bottom:8px}
+  .cart-row.total{color:var(--text);font-size:19px;font-weight:900;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .cart-note{color:var(--muted);font-size:13px;margin:10px 0 14px}
+  .cart-checkout{width:100%;justify-content:center}
+  .cart-msg{color:var(--muted);font-size:13.5px;text-align:center;margin-top:12px;min-height:20px}
+  @media(max-width:760px){.cart-nav-btn{padding:8px 12px}.nav{gap:8px}}
+  @media(max-width:520px){.nav-shop{display:none}}
+
   /* ---------- legacy ---------- */
   .legacy-grid{display:grid;grid-template-columns:1fr;gap:36px}
   @media(min-width:860px){.legacy-grid{grid-template-columns:1fr 1fr;align-items:start}}
@@ -226,6 +257,7 @@
       <li><a href="#wall">Community Wall</a></li>
       <li><a class="nav-shop" href="#store">Shop RSOM</a></li>
     </ul>
+    <button type="button" class="cart-nav-btn" id="cartOpenBtn" aria-haspopup="dialog">Cart<span class="count" id="cartCount">0</span></button>
   </div>
 </header>
 
@@ -442,6 +474,23 @@
 
     <div class="products" id="products"><!-- product cards rendered from STORE_CONFIG --></div>
 
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+      <div class="cart-head">
+        <h3 id="cartTitle">Your Cart</h3>
+        <button type="button" class="cart-close" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-foot">
+        <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div class="cart-row"><span>Shipping (US, paid at checkout)</span><span id="cartShipping">$0.00</span></div>
+        <div class="cart-row total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+        <p class="cart-note">One combined shipping charge for the whole order. Made to order &mdash; about 5&ndash;9 business days to your door.</p>
+        <button type="button" class="btn btn-red cart-checkout" id="cartCheckoutBtn">Checkout</button>
+        <p class="cart-msg" id="cartMsg" role="status"></p>
+      </div>
+    </aside>
+
     <div class="details-strip">
       <div class="detail-card">
         <img src="assets/detail-sleeve-hashtag.jpg" alt="Red #ImGrimeyForever hashtag printed small across the right wrist">
@@ -576,12 +625,18 @@
    Stripe shipping rate on its payment link so it appears as a
    separate line item the customer pays. US standard, first
    item: hoodie $8.79, tee $4.95 (additional items less).
-   To connect checkout: create a Stripe Payment Link per
-   product/size (with the shipping rate attached) and paste
-   each URL into the matching slot below.
-   The moment a URL is present, that size's Checkout button
-   sends buyers straight to Stripe. Empty = "opening soon".
+   Real cart: buyers can mix products and sizes in one
+   checkout with ONE combined customer-paid shipping charge
+   (highest first-item rate + Printful additional-item rate
+   per extra piece: hoodie +$2.50, tee +$2.20 — verified on
+   Printful's own shipping page, Dec 12, 2026).
+   CART_CHECKOUT_ENDPOINT is the Cloudflare Worker URL that
+   creates a Stripe Checkout Session (see cart-worker/).
+   Until it is filled, single-product carts fall back to
+   that product's Stripe Payment Link (paymentLink below,
+   one per product — size is picked on the Stripe page).
    ============================================================ */
+const CART_CHECKOUT_ENDPOINT = ""; // <-- paste the deployed Cloudflare Worker URL here
 const STORE_CONFIG = {
   currency: "USD",
   products: [
@@ -593,9 +648,9 @@ const STORE_CONFIG = {
       alt: "Black Roxbury State of Mind hoodie with white chest logo and black drawstrings",
       badge: "Signature",
       price: 50,
-      shipping: 8.79, // customer-paid, added at checkout (US standard, first item)
+      shipping: 8.79, additionalShipping: 2.50, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      checkout: { "S": "", "M": "", "L": "", "XL": "", "2XL": "" } // <-- Stripe payment links go here
+      paymentLink: "" // <-- Stripe Payment Link for this product (interim/fallback checkout)
     },
     {
       id: "rsom-tee-black",
@@ -605,9 +660,9 @@ const STORE_CONFIG = {
       alt: "Black Roxbury State of Mind t-shirt with white chest logo",
       badge: "",
       price: 30,
-      shipping: 4.95, // customer-paid, added at checkout (US standard, first item)
+      shipping: 4.95, additionalShipping: 2.20, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      checkout: { "S": "", "M": "", "L": "", "XL": "", "2XL": "" } // <-- Stripe payment links go here
+      paymentLink: "" // <-- Stripe Payment Link for this product (interim/fallback checkout)
     },
     {
       id: "rsom-tee-white",
@@ -617,15 +672,140 @@ const STORE_CONFIG = {
       alt: "White Roxbury State of Mind t-shirt with black chest logo",
       badge: "",
       price: 30,
-      shipping: 4.95, // customer-paid, added at checkout (US standard, first item)
+      shipping: 4.95, additionalShipping: 2.20, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      checkout: { "S": "", "M": "", "L": "", "XL": "", "2XL": "" } // <-- Stripe payment links go here
+      paymentLink: "" // <-- Stripe Payment Link for this product (interim/fallback checkout)
     }
   ]
 };
 
-(function renderStore() {
+(function storeAndCart() {
   const money = n => "$" + n.toFixed(2).replace(/\.00$/, "");
+  const money2 = n => "$" + n.toFixed(2);
+  const byId = id => STORE_CONFIG.products.find(p => p.id === id);
+  const CART_KEY = "grimeygurt-cart-v1";
+
+  /* ----- cart state (localStorage) ----- */
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (e) { cart = []; }
+  cart = cart.filter(i => byId(i.id) && byId(i.id).sizes.includes(i.size) && i.qty > 0);
+  const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} };
+
+  /* Combined shipping, customer pays: highest first-item rate in the
+     cart + the additional-item rate for every extra piece. */
+  function shippingTotal() {
+    const units = [];
+    cart.forEach(i => { for (let n = 0; n < i.qty; n++) units.push(byId(i.id)); });
+    if (!units.length) return 0;
+    units.sort((a, b) => b.shipping - a.shipping);
+    let total = units[0].shipping;
+    units.slice(1).forEach(p => { total += p.additionalShipping; });
+    return Math.round(total * 100) / 100;
+  }
+  const subtotal = () => cart.reduce((sum, i) => sum + byId(i.id).price * i.qty, 0);
+  const itemCount = () => cart.reduce((sum, i) => sum + i.qty, 0);
+
+  /* ----- drawer ----- */
+  const drawer = document.getElementById("cartDrawer");
+  const overlay = document.getElementById("cartOverlay");
+  const itemsBox = document.getElementById("cartItems");
+  const msg = document.getElementById("cartMsg");
+  function openCart() { drawer.classList.add("open"); overlay.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); }
+  function closeCart() { drawer.classList.remove("open"); overlay.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); }
+  document.getElementById("cartOpenBtn").addEventListener("click", openCart);
+  document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
+  overlay.addEventListener("click", closeCart);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
+  if (location.hash === "#cart") openCart();
+
+  function renderCart() {
+    document.getElementById("cartCount").textContent = itemCount();
+    if (!cart.length) {
+      itemsBox.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Add a piece from the collection.</p>';
+    } else {
+      itemsBox.innerHTML = cart.map((i, idx) => {
+        const p = byId(i.id);
+        return `<div class="cart-line">
+          <img src="${p.image}" alt="${p.alt}">
+          <div>
+            <h4>${p.name}</h4>
+            <p class="meta">Size ${i.size} &bull; ${money2(p.price)} each</p>
+            <div class="cart-line-controls">
+              <span class="qty">
+                <button type="button" data-cart-qty="-1" data-idx="${idx}" aria-label="Decrease quantity">&minus;</button>
+                <output>${i.qty}</output>
+                <button type="button" data-cart-qty="1" data-idx="${idx}" aria-label="Increase quantity">+</button>
+              </span>
+              <button type="button" class="cart-remove" data-cart-remove="${idx}">Remove</button>
+              <span class="cart-line-total">${money2(p.price * i.qty)}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+      itemsBox.querySelectorAll("[data-cart-qty]").forEach(b =>
+        b.addEventListener("click", () => {
+          const i = cart[Number(b.dataset.idx)];
+          i.qty = Math.min(10, Math.max(1, i.qty + Number(b.dataset.cartQty)));
+          saveCart(); renderCart();
+        }));
+      itemsBox.querySelectorAll("[data-cart-remove]").forEach(b =>
+        b.addEventListener("click", () => {
+          cart.splice(Number(b.dataset.cartRemove), 1);
+          saveCart(); renderCart();
+        }));
+    }
+    const sub = subtotal(), ship = shippingTotal();
+    document.getElementById("cartSubtotal").textContent = money2(sub);
+    document.getElementById("cartShipping").textContent = money2(ship);
+    document.getElementById("cartTotal").textContent = money2(sub + ship);
+    document.getElementById("cartCheckoutBtn").disabled = !cart.length;
+  }
+
+  /* ----- checkout ----- */
+  document.getElementById("cartCheckoutBtn").addEventListener("click", async () => {
+    if (!cart.length) return;
+    msg.textContent = "";
+    if (CART_CHECKOUT_ENDPOINT) {
+      const btn = document.getElementById("cartCheckoutBtn");
+      btn.disabled = true; btn.textContent = "Opening checkout…";
+      try {
+        const res = await fetch(CART_CHECKOUT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: cart.map(i => ({ id: i.id, size: i.size, qty: i.qty })) })
+        });
+        const data = await res.json();
+        if (data && data.url) { window.location.href = data.url; return; }
+        throw new Error("no url");
+      } catch (e) {
+        btn.disabled = false; btn.textContent = "Checkout";
+        msg.textContent = "Checkout hit a snag — please try again in a moment.";
+      }
+      return;
+    }
+    /* Interim fallback until the cart Worker is deployed. */
+    const distinct = [...new Set(cart.map(i => i.id))];
+    if (distinct.length === 1) {
+      const link = byId(distinct[0]).paymentLink;
+      if (link) { window.location.href = link; return; }
+      msg.textContent = "Checkout is opening soon — the drop is being finalized. Follow @iamgrimeygurt so you don't miss it.";
+    } else {
+      msg.textContent = "Multi-item checkout is opening soon. For now, please check out each piece on its own so shipping stays right.";
+    }
+  });
+
+  /* Return from Stripe */
+  const params = new URLSearchParams(location.search);
+  if (params.get("checkout") === "success") {
+    cart = []; saveCart();
+    msg.textContent = "Order received — thank you. Your piece is being made to order.";
+    openCart();
+  } else if (params.get("checkout") === "cancelled") {
+    msg.textContent = "Checkout cancelled — your cart is saved here whenever you're ready.";
+    openCart();
+  }
+
+  /* ----- product cards ----- */
   const box = document.getElementById("products");
   box.innerHTML = STORE_CONFIG.products.map(p => `
     <article class="product" data-product="${p.id}">
@@ -641,7 +821,7 @@ const STORE_CONFIG = {
         <div>
           <p class="opt-label" id="size-label-${p.id}">Size</p>
           <div class="sizes" role="group" aria-labelledby="size-label-${p.id}">
-            ${p.sizes.map((s, i) => `<button type="button" class="size-btn" data-size="${s}" aria-pressed="${s === "L" ? "true" : "false"}">${s}</button>`).join("")}
+            ${p.sizes.map(s => `<button type="button" class="size-btn" data-size="${s}" aria-pressed="${s === "L" ? "true" : "false"}">${s}</button>`).join("")}
           </div>
         </div>
         <div class="qty-row">
@@ -652,42 +832,40 @@ const STORE_CONFIG = {
             <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
           </span>
         </div>
-        <button type="button" class="btn btn-red checkout-btn" data-checkout-url="">Checkout &mdash; ${money(p.price)}</button>
+        <button type="button" class="btn btn-red checkout-btn" data-add-to-cart>Add to Cart &mdash; ${money(p.price)}</button>
         <p class="store-msg" role="status"></p>
       </div>
     </article>`).join("");
 
   box.querySelectorAll(".product").forEach(card => {
-    const product = STORE_CONFIG.products.find(p => p.id === card.dataset.product);
-    const msg = card.querySelector(".store-msg");
-    const checkoutBtn = card.querySelector(".checkout-btn");
+    const product = byId(card.dataset.product);
+    const cardMsg = card.querySelector(".store-msg");
+    const addBtn = card.querySelector("[data-add-to-cart]");
     const qtyOut = card.querySelector("[data-qty-out]");
     let size = "L", qty = 1;
-
     function sync() {
       card.querySelectorAll(".size-btn").forEach(b =>
         b.setAttribute("aria-pressed", String(b.dataset.size === size)));
       qtyOut.textContent = qty;
-      checkoutBtn.textContent = `Checkout — ${money(product.price * qty)}`;
-      checkoutBtn.dataset.checkoutUrl = product.checkout[size] || "";
+      addBtn.innerHTML = `Add to Cart &mdash; ${money(product.price * qty)}`;
     }
     card.querySelectorAll(".size-btn").forEach(b =>
-      b.addEventListener("click", () => { size = b.dataset.size; msg.textContent = ""; sync(); }));
+      b.addEventListener("click", () => { size = b.dataset.size; cardMsg.textContent = ""; sync(); }));
     card.querySelectorAll("[data-qty]").forEach(b =>
       b.addEventListener("click", () => {
         qty = Math.min(10, Math.max(1, qty + Number(b.dataset.qty)));
-        msg.textContent = ""; sync();
+        cardMsg.textContent = ""; sync();
       }));
-    checkoutBtn.addEventListener("click", () => {
-      const url = product.checkout[size];
-      if (url) {
-        window.location.href = url;
-      } else {
-        msg.textContent = "Checkout is opening soon — the drop is being finalized. Follow @iamgrimeygurt so you don't miss it.";
-      }
+    addBtn.addEventListener("click", () => {
+      const existing = cart.find(i => i.id === product.id && i.size === size);
+      if (existing) existing.qty = Math.min(10, existing.qty + qty);
+      else cart.push({ id: product.id, size, qty });
+      saveCart(); renderCart(); openCart();
     });
     sync();
   });
+
+  renderCart();
 })();
 
 /* ---------- marquee ---------- */
