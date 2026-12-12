@@ -106,7 +106,7 @@
   #store{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .brand-grid{display:grid;grid-template-columns:1fr;gap:32px;margin:8px 0 48px}
   @media(min-width:860px){.brand-grid{grid-template-columns:.9fr 1.1fr;align-items:center}}
-  .brand-grid .photo img{border-radius:var(--radius)}
+  .brand-grid .photo img{border-radius:var(--radius);object-fit:contain;height:auto;width:100%;background:#141414}
   .brand-copy p{color:#e6e1d5;font-size:17px;margin-bottom:16px}
   .brand-copy ul{list-style:none;display:grid;gap:10px;margin-top:6px}
   .brand-copy li{color:var(--muted);font-size:15px}
