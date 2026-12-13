@@ -214,7 +214,6 @@ const STORE_CONFIG = {
     function sync() {
       card.querySelectorAll(".size-btn").forEach(b =>
         b.setAttribute("aria-pressed", String(b.dataset.size === size)));
-      qtyOut.textContent = qty;
       
     }
     card.querySelectorAll(".size-btn").forEach(b =>
