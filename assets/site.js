@@ -19,8 +19,8 @@
    that product's Stripe Payment Link (paymentLink below,
    one per product — size is picked on the Stripe page).
    ============================================================ */
-const CART_CHECKOUT_ENDPOINT = ""; // Fourthwall automatic store (Dec 13, 2026) — checkout at grimey-gurt-shop.fourthwall.com
-const FOURTHWALL_STORE = "https://grimey-gurt-shop.fourthwall.com/";
+const CART_CHECKOUT_ENDPOINT = ""; // Fourthwall automatic store (Dec 13, 2026) — checkout at shop.grimeygurt.world
+const FOURTHWALL_STORE = "https://shop.grimeygurt.world/";
 const STORE_CONFIG = {
   currency: "USD",
   products: [
@@ -34,7 +34,7 @@ const STORE_CONFIG = {
       price: 50,
       shipping: 8.79, additionalShipping: 2.50, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      paymentLink: "https://grimey-gurt-shop.fourthwall.com/products/roxbury-state-of-mind-hoodie-black"
+      paymentLink: "https://shop.grimeygurt.world/products/roxbury-state-of-mind-hoodie-black"
     },
     {
       id: "rsom-tee-black",
@@ -46,7 +46,7 @@ const STORE_CONFIG = {
       price: 30,
       shipping: 4.95, additionalShipping: 2.20, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      paymentLink: "https://grimey-gurt-shop.fourthwall.com/products/roxbury-state-of-mind-tee-black"
+      paymentLink: "https://shop.grimeygurt.world/products/roxbury-state-of-mind-tee-black"
     },
     {
       id: "rsom-tee-white",
@@ -58,7 +58,7 @@ const STORE_CONFIG = {
       price: 30,
       shipping: 4.95, additionalShipping: 2.20, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      paymentLink: "https://grimey-gurt-shop.fourthwall.com/products/roxbury-state-of-mind-tee-white"
+      paymentLink: "https://shop.grimeygurt.world/products/roxbury-state-of-mind-tee-white"
     }
   ]
 };
