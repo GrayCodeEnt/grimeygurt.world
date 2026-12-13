@@ -19,7 +19,8 @@
    that product's Stripe Payment Link (paymentLink below,
    one per product — size is picked on the Stripe page).
    ============================================================ */
-const CART_CHECKOUT_ENDPOINT = "https://hook.us2.make.com/o95rlj98rls5fhjd2osnblmbh7rkemg8"; // Make scenario 7417920 "Grimey Gurt RSOM cart checkout" (live Dec 12, 2026)
+const CART_CHECKOUT_ENDPOINT = ""; // Fourthwall automatic store (Dec 13, 2026) — checkout at grimey-gurt-shop.fourthwall.com
+const FOURTHWALL_STORE = "https://grimey-gurt-shop.fourthwall.com/";
 const STORE_CONFIG = {
   currency: "USD",
   products: [
@@ -33,7 +34,7 @@ const STORE_CONFIG = {
       price: 50,
       shipping: 8.79, additionalShipping: 2.50, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      paymentLink: "" // <-- Stripe Payment Link for this product (interim/fallback checkout)
+      paymentLink: "https://grimey-gurt-shop.fourthwall.com/products/roxbury-state-of-mind-hoodie-black"
     },
     {
       id: "rsom-tee-black",
@@ -45,7 +46,7 @@ const STORE_CONFIG = {
       price: 30,
       shipping: 4.95, additionalShipping: 2.20, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      paymentLink: "" // <-- Stripe Payment Link for this product (interim/fallback checkout)
+      paymentLink: "https://grimey-gurt-shop.fourthwall.com/products/roxbury-state-of-mind-tee-black"
     },
     {
       id: "rsom-tee-white",
@@ -57,7 +58,7 @@ const STORE_CONFIG = {
       price: 30,
       shipping: 4.95, additionalShipping: 2.20, // customer-paid (US standard: first item / each additional)
       sizes: ["S", "M", "L", "XL", "2XL"],
-      paymentLink: "" // <-- Stripe Payment Link for this product (interim/fallback checkout)
+      paymentLink: "https://grimey-gurt-shop.fourthwall.com/products/roxbury-state-of-mind-tee-white"
     }
   ]
 };
@@ -168,13 +169,10 @@ const STORE_CONFIG = {
     }
     /* Interim fallback until the Make cart webhook is live. */
     const distinct = [...new Set(cart.map(i => i.id))];
-    if (distinct.length === 1) {
-      const link = byId(distinct[0]).paymentLink;
-      if (link) { window.location.href = link; return; }
-      msg.textContent = "Checkout is opening soon — the drop is being finalized. Follow @iamgrimeygurt so you don't miss it.";
-    } else {
-      msg.textContent = "Multi-item checkout is opening soon. For now, please check out each piece on its own so shipping stays right.";
+    if (distinct.length === 1 && byId(distinct[0]).paymentLink) {
+      window.location.href = byId(distinct[0]).paymentLink; return;
     }
+    window.location.href = FOURTHWALL_STORE;
   });
 
   /* Return from Stripe */
@@ -201,22 +199,8 @@ const STORE_CONFIG = {
         <h3>${p.name}</h3>
         <p class="desc">${p.desc}</p>
         <div class="price-row"><span class="price">${money(p.price)}</span></div>
-        <p class="ship-line">+ $${p.shipping.toFixed(2)} shipping, added at checkout</p>
-        <div>
-          <p class="opt-label" id="size-label-${p.id}">Size</p>
-          <div class="sizes" role="group" aria-labelledby="size-label-${p.id}">
-            ${p.sizes.map(s => `<button type="button" class="size-btn" data-size="${s}" aria-pressed="${s === "L" ? "true" : "false"}">${s}</button>`).join("")}
-          </div>
-        </div>
-        <div class="qty-row">
-          <span class="opt-label">Qty</span>
-          <span class="qty">
-            <button type="button" data-qty="-1" aria-label="Decrease quantity">&minus;</button>
-            <output data-qty-out>1</output>
-            <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
-          </span>
-        </div>
-        <button type="button" class="btn btn-red checkout-btn" data-add-to-cart>Add to Cart &mdash; ${money(p.price)}</button>
+        <p class="ship-line">Shipping calculated at checkout</p>
+        <a class="btn btn-red checkout-btn" href="${p.paymentLink}">Buy Now &mdash; ${money(p.price)}</a>
         <p class="store-msg" role="status"></p>
       </div>
     </article>`).join("");
@@ -231,7 +215,7 @@ const STORE_CONFIG = {
       card.querySelectorAll(".size-btn").forEach(b =>
         b.setAttribute("aria-pressed", String(b.dataset.size === size)));
       qtyOut.textContent = qty;
-      addBtn.innerHTML = `Add to Cart &mdash; ${money(product.price * qty)}`;
+      
     }
     card.querySelectorAll(".size-btn").forEach(b =>
       b.addEventListener("click", () => { size = b.dataset.size; cardMsg.textContent = ""; sync(); }));
@@ -240,12 +224,7 @@ const STORE_CONFIG = {
         qty = Math.min(10, Math.max(1, qty + Number(b.dataset.qty)));
         cardMsg.textContent = ""; sync();
       }));
-    addBtn.addEventListener("click", () => {
-      const existing = cart.find(i => i.id === product.id && i.size === size);
-      if (existing) existing.qty = Math.min(10, existing.qty + qty);
-      else cart.push({ id: product.id, size, qty });
-      saveCart(); renderCart(); openCart();
-    });
+
     sync();
   });
   }
