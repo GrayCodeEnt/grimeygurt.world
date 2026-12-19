@@ -158,7 +158,7 @@
 <script>
 /* Old one-page hash links now point at their own pages. */
 (function () {
-  var pages = { music: "music.html", history: "history.html", store: "store.html", legacy: "legacy.html", wall: "wall.html" };
+  var pages = { music: "/music/", history: "/history/", store: "/store/", legacy: "/legacy/", wall: "/wall/" };
   function go() { var id = location.hash.slice(1); if (pages[id]) location.replace(pages[id]); }
   window.addEventListener("hashchange", go);
   go();
