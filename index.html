@@ -119,6 +119,20 @@
     </div>
   </div>
 </section>
+<!-- ============ EMAIL CAPTURE ============ -->
+<section id="join">
+  <div class="wrap">
+    <p class="kicker">Stay Connected</p>
+    <h2>Join The List<span class="bar"></span></h2>
+    <p style="max-width:560px;line-height:1.6">New releases, RSOM drops, and legacy news — straight to your inbox. Keep his name alive with us.</p>
+    <form id="gurt-email-signup" action="/joined.html" method="get" style="display:flex;gap:10px;flex-wrap:wrap;max-width:640px;margin-top:18px">
+      <input type="text" name="firstname" placeholder="First name" autocomplete="given-name" aria-label="First name" style="flex:1 1 180px;padding:13px 16px;border-radius:999px;border:1px solid #333;background:#111;color:#f5f1e8;font:inherit" />
+      <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Email address" style="flex:1 1 220px;padding:13px 16px;border-radius:999px;border:1px solid #333;background:#111;color:#f5f1e8;font:inherit" />
+      <input type="submit" value="Join the List" style="background:#f5f1e8;color:#111;border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit" />
+    </form>
+    <small style="display:block;margin-top:12px;opacity:.7">One email when something drops. Unsubscribe anytime.</small>
+  </div>
+</section>
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -165,5 +179,7 @@
 })();
 </script>
 <script src="/assets/site.js"></script>
+<!-- HubSpot tracking code (portal 248555183) — collects the email signup form into HubSpot contacts -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/248555183.js"></script>
 </body>
 </html>
